@@ -31,6 +31,8 @@ npm run deploy
 
 This runs the production build and deploys the generated Worker with Wrangler. Do not use a Docker/Nginx static-site build for this project; the app requires its Worker runtime.
 
+For Google Cloud Build, create a Secret Manager secret named `CLOUDFLARE_API_TOKEN` and grant the build service account access to it. Configure the build trigger to use the repository's `cloudbuild.yaml` instead of Dockerfile build mode. The token must have permission to deploy the Worker and update its configured routes.
+
 ## Built with
 
 - TanStack Start

@@ -1,0 +1,14 @@
+steps:
+  - name: node:22-alpine
+    entrypoint: npm
+    args: ["ci"]
+
+  - name: node:22-alpine
+    entrypoint: npm
+    args: ["run", "deploy"]
+    secretEnv: ["CLOUDFLARE_API_TOKEN"]
+
+availableSecrets:
+  secretManager:
+    - versionName: projects/$PROJECT_ID/secrets/CLOUDFLARE_API_TOKEN/versions/latest
+      env: CLOUDFLARE_API_TOKEN
