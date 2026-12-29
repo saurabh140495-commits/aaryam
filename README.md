@@ -21,6 +21,16 @@ npm i
 npm run dev
 ```
 
+## Deploy to Cloudflare
+
+This project builds as a Cloudflare Worker with static assets. Authenticate Wrangler, then run:
+
+```sh
+npm run deploy
+```
+
+This runs the production build and deploys the generated Worker with Wrangler. Do not use a Docker/Nginx static-site build for this project; the app requires its Worker runtime.
+
 ## Built with
 
 - TanStack Start
